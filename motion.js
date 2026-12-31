@@ -16,31 +16,35 @@ async function opening(){
  if(reduced||scrollY||location.hash&&location.hash!=='#home'){finishIntro();return}
  const film=$('#film'),intro=$('#intro')
  const rect=$('.photo').getBoundingClientRect(),w=rect.width
+ const stride=Math.max(w*1.05,Math.min(w*1.44,(innerWidth-w)*.245))
  const end=rect.top+rect.height/2-innerHeight/2
  film.style.setProperty('--size',w+'px')
  const index=[0,3,1,4,5,6,10,7,2,9,11,8,14,12,13]
- const logo='<span class="mini">RDD<img src="rain.svg" alt=""></span>'
- film.innerHTML=index.map((v,i)=>i===7?'<div class="center">'+logo+'</div>':'<div class="card"><div class="art" style="'+stripPosition(v)+'"></div></div>').join('')
+ const words=['Draw','Frame','Explore','Sketch','Design','Create','UI Design','','Motion Design','Code','Animate','Build','Play','Prototype','Launch']
+ const logo='<span class="mini">rdd<img src="rain.svg" alt=""></span>'
+ film.innerHTML=index.map((v,i)=>i===7?'<div class="center">'+logo+'</div>':'<div class="card"><span class="verb"><b>'+words[i].replace(' ','<br>')+'<img src="rain.svg" alt=""></b></span><div class="art" style="'+stripPosition(v)+'"></div></div>').join('')
  
  const center=$('#film .center')
  const cards=[...film.children]
  cards.forEach((el,i)=>{
-  const n=i-7,mag=Math.abs(n),offset=n*w*1.44
+  const n=i-7,mag=Math.abs(n),offset=n*stride
   if(!n)return
   el.style.transform='translateX('+offset+'px)'
   el.animate([{transform:'translateX(0) scaleX(0)'},{transform:'translateX('+offset+'px) scaleX(1)'}],{duration:890,delay:190+mag*32,fill:'backwards',easing:ease})
-  el.firstChild.animate([{clipPath:'inset(50% 0)'},{clipPath:'inset(0)'}],{delay:650+((i*13)%15)*61,duration:450,fill:'backwards',easing:ease})
+  const reveal=1290+(7-mag)*83+(n>0?38:0)
+  el.firstChild.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-18%)'}],{delay:reveal-75,duration:200,fill:'forwards',easing:ease})
+  el.lastChild.animate([{clipPath:'inset(100% 0 0)'},{clipPath:'inset(0)'}],{delay:reveal,duration:410,fill:'backwards',easing:ease})
  })
  center.animate([{clipPath:'inset(50% 0)'},{clipPath:'inset(-55% 0 -5%)'}],{duration:750,easing:ease})
  const word=$('#identity .word')
  word.innerHTML=[...word.textContent].map(l=>'<span>'+l+'</span>').join('')
  fit()
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
- await Promise.all([wait(1690),Promise.race([wait(1100),document.fonts.ready])])
+ await Promise.all([wait(2220),Promise.race([wait(1100),document.fonts.ready])])
  if(!intro.isConnected)return
  const curve='cubic-bezier(.65,0,.16,1)'
  cards.forEach((el,i)=>{
-  const n=i-7,m=Math.abs(n),offset=n*w*1.44
+  const n=i-7,m=Math.abs(n),offset=n*stride
   if(!n)return
   const slide=(x,y,r,s)=>'translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg) scale('+s+')'
   el.animate([
