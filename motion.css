@@ -21,12 +21,12 @@
 #projects{position:relative;z-index:1}
 footer{min-height:56svh;position:sticky;bottom:0;z-index:0}
 #zoom{z-index:1;position:relative;background:#000}
-#about[open]{animation:risePanel 1.3s var(--out)}
-#about[open]::backdrop{animation:shade 1.3s var(--out)}
-#about.leaving{animation:leavePanel 1s var(--exit) forwards}
-#about.leaving::backdrop{animation:shade 1s reverse forwards}
-@keyframes risePanel{from{transform:translateY(101vh) rotate(-3deg)}to{transform:none}}
-@keyframes leavePanel{to{transform:translateX(101vw) rotate(4deg)}}
+#about[open]{animation:risePanel .54s var(--out)}
+#about[open]::backdrop{animation:shade .54s var(--out)}
+#about.leaving{animation:leavePanel .32s cubic-bezier(.4,0,.75,.35) forwards}
+#about.leaving::backdrop{animation:shade .32s reverse forwards}
+@keyframes risePanel{from{transform:translateY(100%)}to{transform:none}}
+@keyframes leavePanel{to{transform:translateY(105%)}}
 @keyframes shade{from{background:transparent}to{background:#000a}}
 #project[open]{animation:none}
 #project::backdrop{background:transparent}
@@ -40,11 +40,11 @@ footer{min-height:56svh;position:sticky;bottom:0;z-index:0}
 .entry:hover,.entry:focus-visible{background:white;box-shadow:none}
 @media(hover:hover){
  #projects:has(.entry:hover) .entry:not(:hover){color:#929292}
- #hover{width:min(22vw,38vh);aspect-ratio:.8;background-size:507% 408%;transform:translate(-50%,-50%);animation:unfold .58s var(--out)}
+ #hover{width:min(22vw,38vh);aspect-ratio:.8;background-size:507% 408%;transform:translate(-50%,-50%);animation:unfold .36s var(--out)}
  #hover:after{display:none}
  .entry:hover .codes:after{content:"";position:absolute;right:0;top:0;width:10vw;height:18vw;background:url(rain.svg) center/contain no-repeat;filter:brightness(0);animation:emerge .45s var(--out)}
 }
-@keyframes unfold{from{clip-path:inset(45% 50%);rotate:-8deg}to{clip-path:inset(0);rotate:0deg}}
+@keyframes unfold{from{clip-path:inset(45% 50%);scale:.94}to{clip-path:inset(0);scale:1}}
 @keyframes emerge{from{scale:.5;opacity:0}}
 .codes{line-height:.83;padding-bottom:1.25vw}
 .entry{padding-top:.65vw}
@@ -55,7 +55,7 @@ footer{min-height:56svh;position:sticky;bottom:0;z-index:0}
 #project .description{top:50vh}
 .info{color:#85ff48;text-shadow:0 1px 4px #151515}
 #project.leaving{pointer-events:none}
-#projects .entry .codes{transform-origin:50% 50%;transform:skewY(var(--bend,0deg))}
+
 footer .end{display:inline-flex;align-self:flex-start;align-items:flex-start;width:fit-content;height:auto;font:clamp(90px,19vw,36svh)/.85 heavy;letter-spacing:-.035em;color:#101010;text-transform:lowercase;padding-bottom:.08em}
 footer .end:hover{text-decoration:none}
 footer .end img{position:static;height:.36em;width:.36em;filter:brightness(.06);margin:.015em 0 0 .045em}
@@ -65,3 +65,18 @@ footer .end img{position:static;height:.36em;width:.36em;filter:brightness(.06);
 #film .verb img{height:.48em;margin-left:.09em;vertical-align:top;transform:translateY(.03em)}
 @media(max-width:760px){footer .end{font-size:29vw}}
 @media(max-width:760px){#film .verb{font-size:calc(var(--size)*.225)}}
+
+.photo{width:100%;height:100%;contain:strict}
+.photo img{width:1672px;height:941px;max-width:none;transform-origin:0 0}
+.photo:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
+#hover{left:50%;top:50%}
+#identity:active .star{scale:.96}
+.star{transition:scale .18s ease-out}
+@media(prefers-reduced-motion:reduce){
+ #zoom{height:auto}
+ .sticky{position:relative;overflow:visible}
+ .info{position:absolute;inset:100% 0 auto;padding:3rem var(--g);background:#101010}
+ #zoom{padding-bottom:var(--info-space,22rem)}
+ #hover{display:none}
+}
+.info:not([inert]) a{pointer-events:auto}
