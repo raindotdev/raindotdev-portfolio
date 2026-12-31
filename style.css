@@ -16,7 +16,7 @@ h1{font-weight:400}#identity,.end{display:flex;width:100%;height:min(14.25vw,29s
 .alias{display:flex;align-items:start;gap:2px;justify-self:start}.alias img,.mini img,.stamp{width:.84em;height:.84em;margin-left:.08em;vertical-align:top}
 #zoom{height:340svh}.sticky{position:sticky;top:0;height:100svh;overflow:hidden}
 .photo{position:absolute;overflow:hidden;left:50%;transform:translateX(-50%);background:#222}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:48% 50%}
 .bio{position:absolute;bottom:var(--g);width:100%;display:grid;grid-template-columns:1fr 6.65vw 1fr;align-items:end;font-size:clamp(16px,1.48vw,42px);line-height:.98;text-align:center;pointer-events:none}
 .bio>span:first-child{text-align:right;padding-right:.5em}.bio>span:nth-child(3){text-align:left;padding-left:.5em}.bio>div{grid-column:1/-1}
 .mini{font:1.2em/.86 heavy;letter-spacing:-.08em;display:flex;width:fit-content;pointer-events:auto}
@@ -37,7 +37,7 @@ dialog{background:white;color:black;max-width:none;max-height:none;width:calc(50
 dialog[open]{animation:slide .45s cubic-bezier(.22,.8,.25,1)}@keyframes slide{from{transform:translateX(100%)}}
 dialog::backdrop{background:#000a}body:has(dialog[open]){overflow:hidden}
 #about a{text-decoration:underline}#about a:hover,#about button:hover{color:#525252}.close{position:absolute;right:var(--g)}
-.portrait{margin:3vw auto 1vw;width:8vw;position:relative}.portrait>img{width:100%;aspect-ratio:.83;object-fit:cover;object-position:60%}.portrait .mini{bottom:105%;text-decoration:none!important}
+.portrait{margin:3vw auto 1vw;width:8vw;position:relative}.portrait>img{width:100%;aspect-ratio:.83;object-fit:cover;object-position:48%}.portrait .mini{bottom:105%;text-decoration:none!important}
 h2{font:1.6vw/1 bar;text-align:center;margin:auto;width:77%}.split{display:grid;grid-template-columns:1fr 1fr;margin:3vw 0 5vw}.wide{width:100%}
 #project{background:black;color:white;margin:0;width:100%;height:100dvh;animation-name:up}
 @keyframes up{from{translate:0 80vh}}
@@ -50,7 +50,7 @@ h2{font:1.6vw/1 bar;text-align:center;margin:auto;width:77%}.split{display:grid;
 canvas{width:100%;height:60vh;touch-action:none;display:block;margin-top:var(--g)}
 #intro{position:fixed;inset:0;background:#000;z-index:10;display:grid;place-items:center;pointer-events:none;animation:exit .4s 1.1s both}
 #film{display:flex;gap:2.4vw;position:absolute}#film>div{width:7vw;aspect-ratio:.83;animation:drop 1.1s cubic-bezier(.22,.8,.3,1) both;animation-delay:var(--delay)}
-#film .center{background:url(portrait.png) 60% center/cover;position:relative}
+#film .center{background:url(portrait.png?v=rain08) 48% center/cover;position:relative}
 .center .mini{position:absolute;bottom:110%;font-size:2.5vw}
 @keyframes drop{from{opacity:0;translate:0 -12vh}40%,72%{opacity:1;translate:0}to{translate:0 30vh;opacity:0}}
 @keyframes exit{to{opacity:0;visibility:hidden}}

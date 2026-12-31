@@ -9,7 +9,7 @@
 #intro{animation:none;pointer-events:none;overflow:hidden}
 #film{position:absolute;inset:0;display:block;perspective:1000px}
 #film>div{width:var(--size);height:calc(var(--size)*1.2);position:absolute;left:50%;top:50%;margin-left:calc(var(--size)*-.5);margin-top:calc(var(--size)*-.6);animation:none}
-#film .center{position:absolute;background-position:62% center;z-index:3}
+#film .center{position:absolute;background-position:48% center;z-index:3}
 #film .center .mini{width:100%;justify-content:center;font-size:calc(var(--size)*.33);bottom:106%;opacity:1}
 #film .card{overflow:visible}
 #film .card .art{position:absolute;inset:0;aspect-ratio:auto;background-size:490% 408%}
@@ -19,7 +19,7 @@
 #film .art{z-index:1}
 #zoom{height:430svh}
 .photo{will-change:transform;left:0;top:0;transform-origin:0 0;overflow:hidden}
-.photo img{will-change:transform;transform-origin:60% 62%}
+.photo img{will-change:transform;transform-origin:48% 62%}
 .info{padding-top:30svh;background:none}
 #projects{position:relative;z-index:1}
 footer{min-height:100svh;position:sticky;bottom:0;z-index:0}
